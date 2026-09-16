@@ -16,6 +16,7 @@ status: completed
 featured: true
 order: 1
 github: https://github.com/berfinito/MultidialectalKnowledgeExtraction
+report: /assets/thesis.pdf
 ---
 
 ## Overview
@@ -105,3 +106,5 @@ Training   : PyTorch · Hugging Face Trainer · PEFT
 
 Awarded **Distinction** as part of the MSc Artificial Intelligence degree
 at the University of Bradford.
+
+<a href="/assets/thesis.pdf" class="btn btn-ghost" download>Download Dissertation Report (PDF)</a>

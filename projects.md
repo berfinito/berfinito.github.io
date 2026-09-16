@@ -30,6 +30,9 @@ permalink: /projects/
 
       <div class="card-footer">
         <a href="{{ project.github }}" target="_blank" rel="noopener" class="card-link">Code ↗</a>
+        {% if project.report %}
+          <a href="{{ project.report }}" class="card-demo" download>Report ↓</a>
+        {% endif %}
         {% if project.demo %}
           <a href="{{ project.demo }}" target="_blank" rel="noopener" class="card-demo">Demo ↗</a>
         {% endif %}
