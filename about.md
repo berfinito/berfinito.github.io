@@ -88,7 +88,7 @@ permalink: /about/
         Focused on machine learning, deep learning, and NLP. Dissertation on
         multidialectal knowledge extraction using transformer-based ASR and
         graph-based QA pipelines, applied to low-resource Kurdish and Zaza dialects.
-        <a href="https://drive.google.com/file/d/101f6homY0t8RSTQa8xnR7OxRQUSyPWfD/view" target="_blank" rel="noopener">Read the dissertation (PDF)</a>
+        <a href="/assets/thesis.pdf" target="_blank" rel="noopener">Read the dissertation (PDF)</a>
       </p>
     </div>
   </div>
