@@ -1292,6 +1292,81 @@ button:focus-visible,
   .social-pill { font-size: 0.72rem; padding: 0.35rem 0.7rem; }
 }
 
+/* ============================================================
+   EARLIER WORK LIST (Projects page)
+   ============================================================ */
+
+.earlier-work {
+  margin-top: 3.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border);
+}
+
+.earlier-work-heading {
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  margin-bottom: 1.25rem;
+}
+
+.earlier-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.earlier-item {
+  display: grid;
+  grid-template-columns: 1fr;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.earlier-meta {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.2rem;
+}
+
+.earlier-label {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--text-faint);
+}
+
+.earlier-code {
+  margin-left: auto;
+  font-size: 0.8rem;
+}
+
+.earlier-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-bottom: 0.2rem;
+}
+
+.earlier-title a {
+  color: var(--text);
+  text-decoration: none;
+}
+.earlier-title a:hover { color: var(--accent); }
+
+.earlier-desc {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+  margin: 0;
+}
+
+@media (max-width: 640px) {
+  .earlier-code { font-size: 0.75rem; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

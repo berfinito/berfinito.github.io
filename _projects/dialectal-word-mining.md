@@ -3,8 +3,9 @@ layout: page
 title: "Dialectal Word Mining & Knowledge Graph"
 label: NLP · Linguistics
 description: >-
-  Extracts vocabulary and semantic relations from Turkish dialects using multiple
-  NLP models, then builds a relational knowledge graph from the mined sentences.
+  Mines dialect vocabulary across Turkish, Kurmanji and Zazaki via ASR
+  (Whisper, Wav2Vec2), then builds a 900-node co-occurrence knowledge graph
+  from the mined sentences.
 tags:
   - Python
   - Jupyter

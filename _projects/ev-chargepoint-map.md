@@ -7,4 +7,5 @@ description: >-
   interactive map, with user authentication, admin panel, and CSV data import.
 github: https://github.com/berfinito/MapApp
 order: 6
+featured: false
 ---

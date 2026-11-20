@@ -4,7 +4,7 @@ title: "AI-Powered Deepfake Voice Detection"
 label: Audio · Security
 description: >-
   Hybrid CNN + Whisper pipeline for detecting AI-generated speech.
-  Trained on 220k+ samples; served via a containerised FastAPI endpoint.
+  96.4% accuracy on 220k+ samples; served via a containerised FastAPI endpoint.
 tags:
   - CNN
   - Whisper

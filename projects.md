@@ -14,8 +14,8 @@ permalink: /projects/
 </div>
 
 <div class="card-grid">
-  {% assign all_projects = site.projects | sort: "order" %}
-  {% for project in all_projects %}
+  {% assign featured_projects = site.projects | where: "featured", true | sort: "order" %}
+  {% for project in featured_projects %}
     <div class="card">
 
       {% if project.label %}
@@ -40,4 +40,27 @@ permalink: /projects/
 
     </div>
   {% endfor %}
+</div>
+
+<div class="earlier-work">
+  <h2 class="earlier-work-heading">Earlier work</h2>
+  <ul class="earlier-list">
+    {% assign earlier_projects = site.projects | where: "featured", false | sort: "order" %}
+    {% for project in earlier_projects %}
+      <li class="earlier-item">
+        <div class="earlier-meta">
+          {% if project.label %}
+            <span class="earlier-label">{{ project.label | upcase }}</span>
+          {% endif %}
+          <a href="{{ project.github }}" target="_blank" rel="noopener" class="card-link earlier-code">Code ↗</a>
+        </div>
+        <div class="earlier-title">
+          <a href="{{ project.github }}" target="_blank" rel="noopener">{{ project.title }}</a>
+        </div>
+        {% if project.description %}
+          <p class="earlier-desc">{{ project.description }}</p>
+        {% endif %}
+      </li>
+    {% endfor %}
+  </ul>
 </div>

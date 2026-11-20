@@ -13,7 +13,7 @@ permalink: /about/
     <img src="/assets/images/profile.jpg"
          alt="Berfin Celik"
          class="about-avatar" />
-    <a class="cv-download" href="/assets/cv.pdf" download aria-label="Download CV as PDF">
+    <a class="cv-download" href="/assets/cv.pdf?v=2026-11" download aria-label="Download CV as PDF">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
@@ -85,9 +85,10 @@ permalink: /about/
       </div>
       <div class="timeline-place">University of Bradford · Bradford, UK</div>
       <p class="timeline-desc">
-        Focused on machine learning, deep learning, and NLP. Dissertation on
-        multidialectal knowledge extraction using transformer-based ASR and
-        graph-based QA pipelines, applied to low-resource Kurdish and Zaza dialects.
+        Focused on machine learning, deep learning, and NLP.
+        Dissertation: an end-to-end NLP pipeline for low-resource languages (Turkish,
+        Kurmanji, Zazaki), combining Whisper/Wav2Vec2 ASR, topic modelling, and knowledge
+        graph construction, with human-in-the-loop validation by native speakers.
         <a href="/assets/thesis.pdf" target="_blank" rel="noopener">Read the dissertation (PDF)</a>
       </p>
     </div>
@@ -125,10 +126,13 @@ permalink: /about/
       <p class="timeline-desc">
         Developed a large-scale school management platform end to end for post-pandemic
         hybrid (online and in-person) teaching, covering course scheduling, learning
-        materials, assessments and grading, and automated question generation. Implemented
-        the platform's multi-layered microservices architecture based on Onion Architecture,
-        using RabbitMQ for messaging between services, with Redis distributed caching and
-        Docker. Documented and tested APIs with Swagger.
+        materials, assessments and grading, and automated question generation.
+        Implemented the platform's multi-layered microservices architecture based on
+        Onion Architecture, using RabbitMQ for messaging between services and Redis
+        distributed caching, and covered all my code with unit and integration tests.
+        Containerised services with Docker and worked on their Kubernetes deployment and
+        CI/CD pipelines, taking part in every stage from design to release. Developed
+        client-side features in TypeScript and JavaScript, and documented APIs with Swagger.
       </p>
       <div class="post-tags" style="margin-top:.6rem;">
         <span class="tag">C#</span>
@@ -136,6 +140,9 @@ permalink: /about/
         <span class="tag">RabbitMQ</span>
         <span class="tag">Redis</span>
         <span class="tag">Docker</span>
+        <span class="tag">Kubernetes</span>
+        <span class="tag">TypeScript</span>
+        <span class="tag">CI/CD</span>
         <span class="tag">Swagger</span>
       </div>
     </div>
@@ -175,9 +182,9 @@ permalink: /about/
       <div class="timeline-title">IT Intern</div>
       <div class="timeline-place">Turkuvaz Media Group · Istanbul, TR</div>
       <p class="timeline-desc">
-        Supported infrastructure and internal tooling for one of Turkey's largest
-        media conglomerates. Gained hands-on experience with enterprise IT systems,
-        network configuration, and operational workflows.
+        Performed user testing on updated application components, monitored database
+        performance, and helped optimise MySQL queries for stable releases, while
+        supporting internal IT systems for one of Turkey's largest media groups.
       </p>
     </div>
   </div>
@@ -273,6 +280,7 @@ permalink: /about/
     <span class="tech-group-label">DevOps &amp; Monitoring</span>
     <div class="post-tags">
       <span class="tag tag-primary">Docker</span>
+      <span class="tag tag-primary">Kubernetes</span>
       <span class="tag tag-primary">GitHub Actions</span>
       <span class="tag">Elasticsearch</span>
       <span class="tag">Logstash</span>
@@ -283,6 +291,14 @@ permalink: /about/
     <span class="tech-group-label">Cloud &amp; Infra</span>
     <div class="post-tags">
       <span class="tag tag-primary">GCP</span>
+    </div>
+  </div>
+  <div class="tech-group">
+    <span class="tech-group-label">AI-Assisted Development</span>
+    <div class="post-tags">
+      <span class="tag">GitHub Copilot</span>
+      <span class="tag">Claude Code</span>
+      <span class="tag">Cursor</span>
     </div>
   </div>
 </div>

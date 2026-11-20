@@ -7,4 +7,5 @@ description: >-
   deadlock and starvation prevention.
 github: https://github.com/berfinito/The-Reader-Writer-Problem
 order: 9
+featured: false
 ---

@@ -22,19 +22,19 @@ title: Home
       </div>
       <div class="hero-data-row">
         <dt>status</dt>
-        <dd><span class="hero-status-dot"></span>open to work, Graduate Route visa</dd>
+        <dd><span class="hero-status-dot"></span>open to work · Full UK right to work (Graduate visa, to Nov 2027)</dd>
       </div>
     </dl>
 
     <p class="hero-bio">Engineer working across backend systems and machine learning.
-    2+ years building production .NET services, then an MSc in Computer Science &amp; AI
+    ~2 years building production .NET services, then an MSc in Computer Science &amp; AI
     (Distinction, University of Bradford). I build REST APIs, NLP pipelines, and LLM
     fine-tuning systems, and I ship them. Currently looking for ML or backend engineering
     roles in the UK.</p>
 
     <div class="hero-actions">
       <a href="/projects/" class="btn btn-primary">View Projects</a>
-      <a href="/assets/cv.pdf" class="btn btn-ghost" download>Download CV</a>
+      <a href="/assets/cv.pdf?v=2026-11" class="btn btn-ghost" download>Download CV</a>
     </div>
 
     <div class="hero-social">

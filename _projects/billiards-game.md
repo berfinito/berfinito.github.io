@@ -7,4 +7,5 @@ description: >-
   via a Java client-server architecture.
 github: https://github.com/berfinito/3-cushion-billard-game
 order: 5
+featured: false
 ---

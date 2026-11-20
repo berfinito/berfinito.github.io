@@ -7,4 +7,5 @@ description: >-
   divide-and-conquer) on a 47-city dataset.
 github: https://github.com/berfinito/Travelling-Salesman-Problem
 order: 8
+featured: false
 ---

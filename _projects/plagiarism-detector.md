@@ -7,4 +7,5 @@ description: >-
   fingerprinting techniques.
 github: https://github.com/berfinito/Plagiarism-Detector
 order: 10
+featured: false
 ---
