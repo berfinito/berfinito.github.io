@@ -22,6 +22,9 @@ permalink: /about/
 
 ## Experience
 
+**Sales Advisor / IT & Systems Support**, Karofit (part-time, remote) · Apr 2025 – Present<br>
+Maintaining IT systems alongside a part-time sales role: hardware and account setup, troubleshooting, and day-to-day support.
+
 **Junior .NET Developer**, Path Product & Software House · Dec 2023 – May 2024<br>
 School management platform: microservices on Onion Architecture, RabbitMQ, Redis, Docker, Kubernetes and CI/CD, with unit and integration tests.
 
