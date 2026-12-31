@@ -9,12 +9,11 @@ permalink: /projects/
   <h1>Work</h1>
 </header>
 
-<ul class="rows">
-  {% assign featured_projects = site.projects | where: "featured", true | sort: "order" %}
-  {% for project in featured_projects %}
-    <li>
-      <h2><a href="{{ project.url | relative_url }}">{{ project.title }}</a></h2>
-      <p>{{ project.summary }}</p>
-    </li>
+{% include project-list.html heading="h2" long=true %}
+
+<h2 class="earlier-heading">Earlier work</h2>
+<ul class="earlier">
+  {% for project in site.data.earlier_work %}
+    <li><strong>{{ project.title }}</strong> <span>{{ project.description }}</span> {% if project.github %}<a href="{{ project.github }}" target="_blank" rel="noopener">Code</a>{% endif %}</li>
   {% endfor %}
 </ul>

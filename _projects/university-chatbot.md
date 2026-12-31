@@ -3,6 +3,7 @@ title: "University Chatbot"
 summary: "An assistant for university FAQs, built with a fine-tuned LLM and retrieval."
 description: "QLoRA fine-tuning and retrieval-augmented generation for university FAQ answering."
 featured: true
+blurb: "An assistant for university FAQs that has to stay close to what the university actually says. I turned SharePoint content into more than 600 question and answer pairs, fine-tuned LLaMA 2 and DeepSeek with QLoRA, and added FAISS retrieval for facts that change."
 order: 3
 github: https://github.com/berfinito/Chatbot
 ---

@@ -3,7 +3,7 @@ title: "Multidialectal NLP Pipeline"
 summary: "My MSc dissertation: a pipeline from speech to knowledge graphs for Turkish, Kurmanji and Zazaki."
 description: "MSc dissertation: speech recognition, topic modelling and knowledge graphs for Turkish, Kurmanji and Zazaki."
 featured: true
-home: true
+blurb: "My MSc dissertation: a pipeline from speech to knowledge graphs for Turkish, Kurmanji and Zazaki. Each language gets its own Whisper decoding setup on Common Voice v22, followed by topic modelling, keyword extraction and co-occurrence graphs. Two of the three have very little data and inconsistent spelling, which shaped most of the decisions."
 order: 1
 image: /assets/img/projects/nlp-pipeline-overview.png
 image_alt: "Seven-stage pipeline from speech data through ASR, preprocessing, text analysis and knowledge graphs to evaluation and case studies"

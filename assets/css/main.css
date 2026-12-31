@@ -112,17 +112,24 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.2; }
 
 .home-section { margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid var(--border); }
 
-.feature { margin-bottom: 2.5rem; }
-.feature h2 { font-size: 1.4rem; }
-.feature p { color: var(--text-muted); margin: 0.25rem 0 1rem; }
-.feature img { margin: 0 auto; border: 1px solid var(--border); background: #fff; }
-.feature .caption { font-size: 0.85rem; margin-top: 0.5rem; }
-
 /* Project rows */
 .rows { list-style: none; border-top: 1px solid var(--border); }
 .rows li { padding: 1.25rem 0; border-bottom: 1px solid var(--border); }
 .rows h2 { font-size: 1.4rem; }
 .rows p { color: var(--text-muted); }
+.home-section .rows { margin-bottom: 1.25rem; border-top: 0; }
+.home-section .rows li:first-child { padding-top: 0; }
+
+.entry { display: flex; gap: 1.5rem; align-items: flex-start; }
+.entry > div { flex: 1; min-width: 0; }
+.thumb { flex: 0 0 180px; margin: 0.25rem 0 0; }
+.thumb img { width: 100%; height: 130px; object-fit: contain; }
+
+.earlier-heading { font-size: 1.4rem; margin: 3rem 0 0.75rem; }
+.earlier { list-style: none; font-size: 0.9rem; }
+.earlier li { padding: 0.6rem 0; border-bottom: 1px solid var(--border); }
+.earlier span { color: var(--text-muted); margin: 0 0.4rem; }
+
 /* Prose */
 .post-body h2 { font-size: 1.5rem; margin: 2.25rem 0 0.75rem; }
 .post-body p, .post-body ul, .post-body table, .post-body details { margin-bottom: 1rem; }
@@ -183,6 +190,29 @@ summary { cursor: pointer; margin-bottom: 0.5rem; }
     border-bottom: 1px solid var(--border);
   }
   .nav-links.open { display: flex; }
+  .entry { flex-direction: column; gap: 0.75rem; }
+  .thumb { flex-basis: auto; width: 100%; max-width: 260px; }
   .about-intro { grid-template-columns: 1fr; }
   .about-avatar { width: 140px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  .hero > * { animation: rise 0.4s ease-out backwards; }
+  .hero > :nth-child(2) { animation-delay: 0.12s; }
+  .hero > :nth-child(3) { animation-delay: 0.24s; }
+  .hero > :nth-child(4) { animation-delay: 0.36s; }
+  .hero > :nth-child(5) { animation-delay: 0.48s; }
+
+  @supports (animation-timeline: view()) {
+    .home-section .entry {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0px entry 140px;
+    }
+  }
 }

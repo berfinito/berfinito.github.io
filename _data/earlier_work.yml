@@ -1,0 +1,21 @@
+- title: "3-Cushion Billiards Game"
+  description: "Two-player billiards simulation with a physics engine and online multiplayer via a Java client-server architecture."
+  github: https://github.com/berfinito/3-cushion-billard-game
+- title: "EV Chargepoint Map App"
+  description: "Android app displaying EV chargepoint locations across West Yorkshire on an interactive map, with user authentication, admin panel, and CSV data import."
+  github: https://github.com/berfinito/MapApp
+- title: "Spring Boot Blog Platform"
+  description: "MVC web application built with Spring Boot: database-backed post system, custom validation, and internationalisation support."
+  github: https://github.com/berfinito/Web-Programming-Project
+- title: "Travelling Salesman Problem"
+  description: "Implements and compares exact and heuristic solvers (greedy, nearest-neighbour, divide-and-conquer) on a 47-city dataset."
+  github: https://github.com/berfinito/Travelling-Salesman-Problem
+- title: "The Reader-Writer Problem"
+  description: "Semaphore-based solution to the concurrent reader-writer problem with deadlock and starvation prevention."
+  github: https://github.com/berfinito/The-Reader-Writer-Problem
+- title: "Plagiarism Detector"
+  description: "Detects document similarity using multiple comparison metrics and fingerprinting techniques."
+  github: https://github.com/berfinito/Plagiarism-Detector
+- title: "P2P File Sharing Application"
+  description: "Peer-to-peer file sharing over LAN with automatic peer discovery, chunked transfer, and concurrent upload/download."
+  github: https://github.com/berfinito/P2P-File-Sharing-Application

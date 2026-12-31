@@ -25,17 +25,7 @@ title: Home
 <p class="previously">Previously at Path Product, Argevi Software &amp; Automation, and Turkuvaz Media Group. MSc from the University of Bradford.</p>
 
 <section class="home-section">
-  {% assign home_projects = site.projects | where: "home", true | sort: "order" %}
-  {% for project in home_projects %}
-    <div class="feature">
-      <h2><a href="{{ project.url | relative_url }}">{{ project.title }}</a></h2>
-      <p>{{ project.summary }}</p>
-      {% if project.image %}
-        <a href="{{ project.url | relative_url }}"><img src="{{ project.image | relative_url }}" alt="{{ project.image_alt }}" /></a>
-        {% if project.image_caption %}<p class="caption">{{ project.image_caption }}</p>{% endif %}
-      {% endif %}
-    </div>
-  {% endfor %}
+  {% include project-list.html heading="h2" %}
   <p><a href="{{ '/projects/' | relative_url }}">View all projects &rarr;</a></p>
 </section>
 

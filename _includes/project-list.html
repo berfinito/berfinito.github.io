@@ -1,0 +1,17 @@
+<ul class="rows">
+  {% assign featured_projects = site.projects | where: "featured", true | sort: "order" %}
+  {% for project in featured_projects %}
+    <li class="entry">
+      <div>
+        <{{ include.heading }}><a href="{{ project.url | relative_url }}">{{ project.title }}</a></{{ include.heading }}>
+        <p>{% if include.long %}{{ project.blurb }}{% else %}{{ project.summary }}{% endif %}</p>
+      </div>
+      {% if project.image %}
+        <figure class="thumb">
+          <a href="{{ project.url | relative_url }}"><img src="{{ project.image | relative_url }}" alt="{{ project.image_alt }}" /></a>
+          {% if project.image_caption %}<figcaption>{{ project.image_caption }}</figcaption>{% endif %}
+        </figure>
+      {% endif %}
+    </li>
+  {% endfor %}
+</ul>

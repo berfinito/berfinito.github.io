@@ -3,7 +3,7 @@ title: "Deepfake Voice Detection"
 summary: "A classifier that separates real speech from synthetic speech, built on Whisper."
 description: "Detecting AI-generated speech with a Whisper-based classifier and a CNN baseline."
 featured: true
-home: true
+blurb: "A team project on telling real speech from synthetic speech. We built a CNN baseline on mel spectrograms, then adapted Whisper with LoRA adapters and tried 8-bit quantisation. The detector runs as a Gradio app where anyone can test a clip."
 order: 2
 image: /assets/img/projects/deepfake-cnn-baseline-confusion-matrix.png
 image_alt: "Confusion matrix of the CNN baseline on 400 test clips"

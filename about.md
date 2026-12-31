@@ -26,13 +26,16 @@ permalink: /about/
 Maintaining IT systems alongside a part-time sales role: hardware and account setup, troubleshooting, and day-to-day support.
 
 **Junior .NET Developer**, Path Product & Software House · Dec 2023 – May 2024<br>
-School management platform: microservices on Onion Architecture, RabbitMQ, Redis, Docker, Kubernetes and CI/CD, with unit and integration tests.
+I worked on a school management platform end to end, built as microservices on Onion Architecture with RabbitMQ carrying messages between services. I added Redis distributed caching to take load off the database, and covered all my code with unit and integration tests. The services ran in Docker, and I worked on their Kubernetes deployment and CI/CD pipelines. On the client side I developed features in TypeScript.
 
 **Software Engineer**, Argevi Software & Automation · Mar 2022 – Jun 2023<br>
-Conveyor routing from live PLC barcode signals, monitoring screens, ELK dashboards and the OPC integration.
+I built the backend of a real-time industrial automation system in .NET Core and .NET Framework, turning barcode signals from PLCs into categorisation and routing decisions. I also developed live monitoring screens and Elasticsearch, Logstash and Kibana dashboards. A six-month R&D effort that I led brought the OPC protocol into the company's stack. Much of the remaining work was designing schemas and optimising queries under high traffic.
 
 **IT Intern**, Turkuvaz Media Group · Dec 2020 – Mar 2021<br>
-User testing, database monitoring and MySQL query optimisation.
+I ran user tests on updated application components and monitored database performance. I also helped optimise MySQL queries ahead of stable releases.
+
+**Student Assistant**, Bahçeşehir University Engineering Faculty · Nov 2019 – Mar 2020<br>
+I supported students with their C, C++ and Java assignments. I also helped run laboratory sessions and prepare course materials.
 
 ## Education
 

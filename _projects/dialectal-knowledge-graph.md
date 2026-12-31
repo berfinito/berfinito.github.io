@@ -3,6 +3,9 @@ title: "Dialect Word Mining and Knowledge Graph"
 summary: "Coursework on mining vocabulary from Turkish, Kurmanji and Zazaki speech into one graph."
 description: "Mining vocabulary from Turkish, Kurmanji and Zazaki speech and linking it in a 900-node graph."
 featured: true
+blurb: "Coursework on mining vocabulary from Turkish, Kurmanji and Zazaki speech. I transcribed Common Voice recordings, compared Whisper with Wav2Vec2 and linked the words into a 900-node graph. The weak results for Kurmanji and Zazaki were the most instructive part."
+image: /assets/img/projects/dialect-knowledge-graph-900-nodes.png
+image_alt: "Network of 900 words in three coloured clusters, one per language"
 order: 4
 github: https://github.com/berfinito/dialectalwordmining
 ---
