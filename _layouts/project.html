@@ -1,0 +1,21 @@
+---
+layout: default
+---
+
+<article>
+  <header class="page-header">
+    <h1>{{ page.title }}</h1>
+    <p class="lede">{{ page.summary | default: page.description }}</p>
+  </header>
+
+  <div class="post-body">
+    {{ content }}
+  </div>
+
+  <p class="project-links">
+    {% if page.github %}<a href="{{ page.github }}" target="_blank" rel="noopener">Code</a>{% endif %}
+    {% if page.demo %}<a href="{{ page.demo }}" target="_blank" rel="noopener">Live demo</a>{% endif %}
+    {% if page.report %}<a href="{{ page.report }}" target="_blank" rel="noopener">Dissertation report (PDF)</a>{% endif %}
+    <a href="{{ '/projects/' | relative_url }}">All projects</a>
+  </p>
+</article>

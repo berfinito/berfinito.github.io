@@ -30,9 +30,9 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet" />
 
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%232F5FE8'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='13' fill='white'>BC</text></svg>" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%231F5C45'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='13' fill='white'>BC</text></svg>" />
   <link rel="icon" type="image/png" sizes="32x32" href="{{ '/assets/images/favicon-32.png' | relative_url }}" />
 
   <script>
@@ -48,26 +48,16 @@
 </head>
 <body>
 
-  <div id="reading-progress" aria-hidden="true"></div>
-
   <nav class="site-nav" aria-label="Main navigation">
     <div class="nav-inner">
 
       <a class="nav-logo" href="{{ '/' | relative_url }}" aria-label="{{ site.author.name }}">BC</a>
 
       <ul class="nav-links" id="nav-links" role="list">
-        {% assign nav_pages = "Home,/|About,/about/|Projects,/projects/" | split: "|" %}
-        {% for item in nav_pages %}
-          {% assign parts = item | split: "," %}
-          {% assign nav_label = parts[0] %}
-          {% assign nav_href  = parts[1] %}
-          {% assign is_active = "" %}
-          {% if page.url == nav_href %}{% assign is_active = " active" %}{% endif %}
-          {% if nav_href == "/" and page.url == "/" %}{% assign is_active = " active" %}{% endif %}
-          <li>
-            <a href="{{ nav_href | relative_url }}" class="{{ is_active | strip }}">{{ nav_label }}</a>
-          </li>
-        {% endfor %}
+        <li><a href="{{ '/projects/' | relative_url }}"{% if page.url contains '/projects/' %} class="active"{% endif %}>Work</a></li>
+        <li><a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} class="active"{% endif %}>About</a></li>
+        <li><a href="{{ '/assets/cv.pdf?v=2026-12' | relative_url }}" target="_blank" rel="noopener">CV</a></li>
+        <li><a href="mailto:{{ site.author.email }}">Email</a></li>
       </ul>
 
       <button class="theme-toggle" aria-label="Toggle colour theme" title="Toggle light/dark">
@@ -102,26 +92,14 @@
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <nav class="footer-links" aria-label="Footer links">
-        {% if site.author.github %}
-          <a href="https://github.com/{{ site.author.github }}" target="_blank" rel="noopener">GitHub</a>
-        {% endif %}
-        {% if site.author.linkedin %}
-          <a href="https://linkedin.com/in/{{ site.author.linkedin }}" target="_blank" rel="noopener">LinkedIn</a>
-        {% endif %}
-        {% if site.author.email %}
-          <a href="mailto:{{ site.author.email }}">Email</a>
-        {% endif %}
-      </nav>
-      <p class="footer-copy">
-        &copy; {{ 'now' | date: "%Y" }} {{ site.author.name }}
+      <p class="footer-links">
+        <a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a>
+        <a href="https://github.com/{{ site.author.github }}" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://linkedin.com/in/{{ site.author.linkedin }}" target="_blank" rel="noopener">LinkedIn</a>
       </p>
+      <p class="footer-copy">&copy; {{ 'now' | date: "%Y" }} {{ site.author.name }}</p>
     </div>
   </footer>
-
-  <button class="back-to-top" aria-label="Back to top" title="Back to top">&#8593;</button>
-
-  <script src="{{ '/assets/js/main.js' | relative_url }}"></script>
 
   <script>
   (function () {
@@ -148,43 +126,12 @@
     if (themeBtn) {
       themeBtn.addEventListener('click', function () {
         var current = document.documentElement.getAttribute('data-theme');
-        var isDark = current === 'dark' ||
-          (!current && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        var isDark = current === 'dark';
         var next = isDark ? 'light' : 'dark';
         document.documentElement.setAttribute('data-theme', next);
         localStorage.setItem('theme', next);
       });
     }
-
-    /* reading progress */
-    var bar = document.getElementById('reading-progress');
-    function updateProgress() {
-      var scrollTop  = window.scrollY;
-      var docHeight  = document.documentElement.scrollHeight - window.innerHeight;
-      var pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
-      if (bar) bar.style.width = pct + '%';
-    }
-
-    /* back to top */
-    var btt = document.querySelector('.back-to-top');
-    function updateBtt() {
-      if (!btt) return;
-      if (window.scrollY > 400) btt.classList.add('visible');
-      else                       btt.classList.remove('visible');
-    }
-    if (btt) {
-      btt.addEventListener('click', function () {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      });
-    }
-
-    window.addEventListener('scroll', function () {
-      updateProgress();
-      updateBtt();
-    }, { passive: true });
-
-    updateProgress();
-    updateBtt();
   })();
   </script>
 

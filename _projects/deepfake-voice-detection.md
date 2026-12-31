@@ -1,101 +1,28 @@
 ---
-layout: page
-title: "AI-Powered Deepfake Voice Detection"
-label: Audio · Security
-description: >-
-  Hybrid CNN + Whisper pipeline for detecting AI-generated speech.
-  96.4% accuracy on 220k+ samples; served via a containerised FastAPI endpoint.
-tags:
-  - CNN
-  - Whisper
-  - LoRA
-  - FastAPI
-  - Docker
-  - Python
-status: completed
+title: "Deepfake Voice Detection"
+summary: "A classifier that separates real speech from synthetic speech, built on Whisper."
+description: "Detecting AI-generated speech with a Whisper-based classifier and a CNN baseline."
 featured: true
-order: 3
+home: true
+order: 2
 github: https://github.com/berfinito/DeepFakeAudioDetection
+demo: https://huggingface.co/spaces/refikbklm/fake-audio-detector
 ---
-
-## Overview
-
-A binary classifier that distinguishes genuine human speech from AI-generated
-(deepfake) audio. The system combines a CNN on mel-spectrograms with
-Whisper-derived acoustic embeddings, served behind a REST API.
 
 ## Problem
 
-Voice synthesis models (VALL-E, ElevenLabs, Tortoise TTS) can now clone voices
-convincingly enough to fool humans in real-time calls. Detection systems need
-to be fast enough for near-real-time use and robust across codecs and recording
-conditions.
+Synthetic voices are now convincing enough that listening is not a reliable test. A detector has to cope with recordings it has not heard, in more than one language, and run cheaply enough to be usable.
 
-## Dataset
+## Approach
 
-- **220,000+ audio samples** from a combined corpus:
-  - Real: Common Voice, VoxCeleb2, LibriSpeech
-  - Fake: generated with VALL-E X, ElevenLabs, Tortoise TTS, YourTTS
-- Augmented with: codec degradation (MP3 64kbps), additive noise (SNR 5–20 dB),
-  pitch shift, time stretch
-- 80 / 10 / 10 train / val / test split, stratified by source
+This was a team project by three people; we shared the data labelling, the model code and the training. We started with a small convolutional network on mel spectrograms as a baseline, to see how far the raw acoustic picture would go on its own.
 
-## Architecture: hybrid pipeline
-
-### Branch 1: spectrogram CNN
-
-- Input: log-mel spectrogram (128 bins, 25 ms window, 10 ms hop)
-- Architecture: 4-block CNN (ResNet-style skip connections) → Global Average Pool
-- Output: 256-dim feature vector
-
-### Branch 2: Whisper acoustic encoder
-
-- Used `whisper-base` encoder (frozen) as a feature extractor
-- Applied **LoRA** adapters (`r=8`) to the last 4 attention layers to
-  fine-tune on the task without full encoder retraining
-- Output: 512-dim mean-pooled embedding
-
-### Fusion & classification
-
-- Concatenate both branches → 768-dim vector
-- Two-layer MLP (768 → 256 → 1) with dropout 0.3
-- Binary cross-entropy loss; trained with AdamW, cosine warmup
+The main model adapts Whisper for audio classification. Fine-tuning every weight is expensive, so we trained LoRA adapters on the attention projections, and tried 8-bit quantisation to make inference lighter. The model is deployed as a Gradio app, where anyone can upload a clip.
 
 ## Results
 
-| Metric | Score |
-|---|---|
-| Accuracy | 96.4 % |
-| AUC-ROC | 0.983 |
-| False negative rate | 2.1 % |
-| Inference latency (CPU) | 380 ms / sample |
+{% include figure.html src="/assets/img/projects/deepfake-cnn-baseline-confusion-matrix.png" alt="Confusion matrix of the CNN baseline on 400 test clips: 159 and 136 correct, 36 and 69 wrong" caption="The CNN baseline on 400 test clips, about 74% correct. This is not the final model." %}
 
-The model generalises well to unseen TTS systems not seen during training
-(evaluated on Bark-generated samples held entirely out of training).
+## Limitations
 
-## API: containerised serving
-
-```python
-# POST /detect
-# Content-Type: multipart/form-data
-# Body: audio file (wav / mp3 / ogg, max 60 s)
-
-{
-  "prediction": "fake",
-  "confidence": 0.97,
-  "latency_ms": 342
-}
-```
-
-- Built with **FastAPI** + **uvicorn**
-- Containerised with Docker (multi-stage build, final image ~1.8 GB)
-- Health check endpoint, structured JSON logging, Prometheus metrics
-
-## Stack
-
-```
-Modelling  : PyTorch · openai-whisper · PEFT (LoRA)
-Data       : librosa · torchaudio · pandas
-Serving    : FastAPI · uvicorn · Docker
-Monitoring : Prometheus · structlog
-```
+The only confusion matrix published so far is for the baseline, so I make no claim here about the final model's accuracy. Performance on voice generators outside the training data is the question I would test next.
