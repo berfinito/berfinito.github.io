@@ -35,11 +35,7 @@ On the text side, BERTopic replaced LDA, which did poorly on short utterances. K
 
 Turkish was recognised most accurately and Zazaki least. Orthographic drift mattered: where text mixed Latin and Hawar spelling conventions, character error rose with it. The effect fell mostly on Kurmanji and Zazaki, and carried through into topics and graphs.
 
-<div class="figure-row">
-{% include figure.html src="/assets/img/projects/nlp-turkish-top15-tfidf.png" alt="Turkish top-15 TF-IDF keyword graph" caption="Turkish" %}
-{% include figure.html src="/assets/img/projects/nlp-kurmanji-top15-tfidf.png" alt="Kurmanji top-15 TF-IDF keyword graph" caption="Kurmanji" %}
-{% include figure.html src="/assets/img/projects/nlp-zazaki-top15-tfidf.png" alt="Zazaki top-15 TF-IDF keyword graph" caption="Zazaki" %}
-</div>
+{% include figure.html src="/assets/img/projects/nlp-keyword-overlap.png" wide=true alt="Bar chart of keyword overlap: Turkish about 65%, Kurmanji about 48%, Zazaki about 42%" caption="Overlap between keywords from recognised speech and from written text, as reported in the dissertation." %}
 
 ## Limitations
 

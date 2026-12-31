@@ -5,6 +5,9 @@ description: "Detecting AI-generated speech with a Whisper-based classifier and 
 featured: true
 home: true
 order: 2
+image: /assets/img/projects/deepfake-cnn-baseline-confusion-matrix.png
+image_alt: "Confusion matrix of the CNN baseline on 400 test clips"
+image_caption: "CNN baseline, not the final model"
 github: https://github.com/berfinito/DeepFakeAudioDetection
 demo: https://huggingface.co/spaces/refikbklm/fake-audio-detector
 ---

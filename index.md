@@ -12,7 +12,7 @@ title: Home
 
   <div class="hero-actions">
     <a href="{{ '/projects/' | relative_url }}" class="btn btn-primary">View projects</a>
-    <a href="{{ '/assets/cv.pdf?v=2026-12' | relative_url }}" class="btn" download>Download CV</a>
+    <a href="{{ '/assets/cv.pdf?v=2026-12-31' | relative_url }}" class="btn" download>Download CV</a>
   </div>
 
   <p class="contact-line">
@@ -32,6 +32,7 @@ title: Home
       <p>{{ project.summary }}</p>
       {% if project.image %}
         <a href="{{ project.url | relative_url }}"><img src="{{ project.image | relative_url }}" alt="{{ project.image_alt }}" /></a>
+        {% if project.image_caption %}<p class="caption">{{ project.image_caption }}</p>{% endif %}
       {% endif %}
     </div>
   {% endfor %}
